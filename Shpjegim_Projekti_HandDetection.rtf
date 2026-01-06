@@ -1,0 +1,170 @@
+Titulli: Detektimi i dorës me kompjuter (Hand Detection)
+Autori: [Emri im]
+Profesori / Lënda: [Emri i profesorit, lënda]
+
+----------------------------------------------------
+2. Qëllimi i projektit
+----------------------------------------------------
+Qëllimi i këtij projekti është të ndërtojmë një program që njeh dorën dhe gjestet e saj duke përdorur kamerën e kompjuterit.
+Ne duam që kompjuteri të kuptojë pozicionin e dorës dhe ta klasifikojë atë në gjeste të ndryshme (në varësi të projektit tonë).
+
+Si mund ta them:
+"Qëllimi ynë ishte të bëjmë një sistem që me kamerë të dallojë dorën dhe gjestet, dhe t’i klasifikojë ato automatikisht."
+
+----------------------------------------------------
+3. Përshkrimi i përgjithshëm i projektit
+----------------------------------------------------
+Projekti ynë punon në kohë reale me kamerë.
+Programi bën këto hapa:
+1. Merr videon nga kamera (frame pas frame).
+2. Gjen dorën në imazh.
+3. Nxjerr pikat kryesore të dorës (gishtat, pëllëmba).
+4. Nga këto pika, modeli vendos se cilin gjest apo cilën klasë kemi.
+
+Si mund ta them:
+"Programi merr pamjen nga kamera, gjen dorën, nxjerr pikat kryesore të gishtave dhe më pas modeli vendos se çfarë gjesti është."
+
+----------------------------------------------------
+4. Mjetet që kemi përdorur
+----------------------------------------------------
+- Python – gjuha e programimit që përdorim për kodin.
+- OpenCV – bibliotekë për të marrë videon nga kamera, për të përpunuar imazhet dhe për t’i shfaqur.
+- MediaPipe ose model CNN (zgjidh sipas projektit):
+  MediaPipe: gjen automatikisht dorën dhe pikat (landmarks) e saj.
+  CNN (Convolutional Neural Network): model që trajnohet me shumë imazhe të dorës për të dalluar klasa të ndryshme gjestesh.
+
+Nëse kemi bërë trajnim modeli, kemi ndarë të dhënat në:
+- Trajnim (train set) – për t’ia mësuar modelit.
+- Testim (test set) – për të kontrolluar sa mirë punon modeli me të dhëna që nuk i ka parë më parë.
+
+Si mund ta them:
+"Përdorim Python dhe OpenCV për videon dhe imazhet. Për detektimin e dorës përdorim [MediaPipe / një model CNN]. Nëse kemi model të trajnuar, ndajmë të dhënat në train dhe test që të shohim sa mirë përgjithëson modeli."
+
+----------------------------------------------------
+5. Metoda: Si funksionon sistemi hap pas hapi
+----------------------------------------------------
+Hapi 1 – Marrja e imazhit nga kamera
+Kamera jep vazhdimisht imazhe (frame). Programi ynë lexon çdo frame me OpenCV.
+
+Hapi 2 – Përpunimi i imazhit
+Imazhi kthehet në formatin e duhur (p.sh. BGR në RGB).
+Mund ta zvogëlojmë madhësinë e imazhit për ta bërë llogaritjen më të shpejtë.
+Mund të filtrojmë zhurmën (p.sh. smooth, blur).
+
+Hapi 3 – Detektimi i dorës
+Algoritmi (p.sh. MediaPipe) kërkon në imazh dhe gjen ku ndodhet dora.
+Rreth dorës mund të bëhet një kornizë ose një formë (bounding box).
+
+Hapi 4 – Pikat kryesore të dorës (landmarks)
+Për çdo gisht dhe për pëllëmbën, algoritmo shënon pika me koordinata (x, y, ndonjëherë z).
+Këto pika përfaqësojnë formën dhe pozicionin e dorës.
+
+Hapi 5 – Klasifikimi i gjestit
+Koordinatat e pikave futen në modelin tonë (CNN ose klasifikues tjetër).
+Modeli jep si dalje një klasë, p.sh. “Gjest 1”, “Gjest 2”, etj.
+
+Si mund ta them:
+"Hapi i parë është video nga kamera. Pastaj e përpunojmë imazhin që të jetë i përshtatshëm. Algoritmi gjen dorën dhe pikat e gishtave. Në fund, nga këto pika modeli përcakton se cilin gjest kemi."
+
+----------------------------------------------------
+6. Shpjegimi i grafikut të saktësisë (Accuracy)
+----------------------------------------------------
+Në trajnim të modelit, zakonisht shohim një grafik të saktësisë (accuracy).
+
+Çfarë është accuracy?
+Accuracy tregon se në sa përqind të rasteve modeli parashikon saktë.
+P.sh. 0.90 ose 90% do të thotë që 9 nga 10 mostra janë parashikuar drejt.
+
+Aksi X (horizontal)
+Tregon epokat (epochs) – sa herë kemi kaluar mbi të gjithë të dhënat gjatë trajnimit.
+
+Aksi Y (vertikal)
+Tregon vlerën e saktësisë (accuracy) nga 0 deri në 1 ose nga 0% deri në 100%.
+
+Si duhet të duket grafiku i mirë
+Vija e accuracy duhet të rritet me kalimin e epokave.
+Në fund, ajo duhet të stabilizohet lart, që do të thotë që modeli ka mësuar mirë.
+Nëse kemi dy vija (train dhe test), ato duhet të jenë afër njëra-tjetrës (për të shmangur overfitting).
+
+Si mund ta them:
+"Ky grafikon tregon saktësinë. Në fillim modeli gabon më shumë, prandaj accuracy është më i ulët. Kur e trajnojmë disa epoka, accuracy rritet dhe stabilizohet lart. Sa më lart të jetë kjo vijë, aq më mirë dallon modeli gjestet e dorës."
+
+----------------------------------------------------
+7. Shpjegimi i grafikut të humbjes (Loss)
+----------------------------------------------------
+Përdorim edhe grafikun e humbjes (loss) për të parë gabimin e modelit.
+
+Çfarë është loss?
+Loss është një numër që tregon sa larg janë parashikimet e modelit nga vlerat e sakta.
+Sa më i madh loss, aq më shumë gabon modeli.
+
+Aksi X (horizontal)
+Tregon epokat e trajnimit.
+
+Aksi Y (vertikal)
+Tregon vlerën e humbjes (loss).
+
+Si duhet të duket grafiku i mirë
+Në fillim, vlera e loss është e lartë.
+Me kalimin e epokave, loss duhet të bjerë dhe të shkojë drejt një vlere më të ulët dhe të qëndrueshme.
+Nëse loss i trajnimit bie shumë, por loss i testimit është i lartë, mund të kemi overfitting.
+
+Si mund ta them:
+"Ky grafikon tregon gabimin e modelit. Në fillim kemi loss të madh, pra modeli bën shumë gabime. Sa më shumë e trajnojmë, aq më shumë bie loss. Kjo tregon që modeli po mëson të bëjë parashikime më të sakta."
+
+----------------------------------------------------
+8. Shpjegimi i matricës së konfuzionit (nëse e kemi)
+----------------------------------------------------
+Mund të kemi edhe një matricë konfuzioni (confusion matrix).
+
+Çfarë është?
+Është një tabelë ku rreshtat tregojnë klasat reale, dhe kolonat tregojnë klasat e parashikuara nga modeli.
+
+Diagonalja kryesore
+Qelizat në diagonal tregojnë sa herë modeli ka parashikuar saktë për çdo klasë.
+Sa më të mëdha këto vlera, aq më mirë.
+
+Qelizat jashtë diagonales
+Tregojnë gabime – p.sh. sa herë “Gjest 1” është parashikuar si “Gjest 2”.
+
+Pse është e dobishme?
+Na ndihmon të kuptojmë cilat gjeste modeli i ngatërron më shpesh.
+Kështu mund të dimë se cilat klasa kërkojnë më shumë të dhëna ose përmirësim.
+
+Si mund ta them:
+"Kjo është matrica e konfuzionit. Diagonalja tregon sa parashikime të sakta kemi për çdo gjest. Vlerat jashtë diagonales tregojnë gabimet, pra cilat gjeste modeli i ngatërron mes tyre."
+
+----------------------------------------------------
+9. Përfundimi
+----------------------------------------------------
+Në këtë projekt:
+- Ndërtuam një sistem që merr video nga kamera,
+- Detekton dorën,
+- Nxjerr pikat kryesore të saj,
+- Dhe me një model të trajnuar arrin të klasifikojë gjestet e dorës.
+
+Nga grafiku i saktësisë pamë se modeli mëson të njohë gjestet më mirë me kalimin e epokave.
+Nga grafiku i humbjes pamë se gabimi i modelit ulet gjatë trajnimit.
+Nëse kemi matricën e konfuzionit, pamë se për cilat gjeste modeli është më i saktë dhe për cilat bën më shumë gabime.
+
+Si mund ta them:
+"Si përfundim, kemi realizuar një sistem funksional për detektimin e dorës në kohë reale. Përdorim Python, OpenCV dhe një model të trajnuar. Rezultatet nga grafiqet tregojnë që modeli mëson dhe arrin një saktësi të kënaqshme, por mund të përmirësohet më tej me më shumë të dhëna dhe rregullime."
+
+
+----------------------------------------------------
+10. Lidhja e DEFUZZIFICATION me kodin e vizatimit (hand.py)
+----------------------------------------------------
+Në versionin e fundit të kodit tonë, ne e kemi lidhur sistemin fuzzy (defuzzification) direkt me aplikacionin e vizatimit të dorës.
+
+Ideja kryesore:
+- Marrim lartësinë e gishtit tregues në ekran (sa më lart dora, aq më lart vlera).
+- E kthejmë këtë lartësi në një përqindje 0–100.
+- Këtë përqindje e futim në sistemin fuzzy si terma linguistikë: I_Ulet, Mesatar, I_Larte.
+- Me metodën e defuzzification Centroid (nga moduli defuzzification.py) marrim një vlerë të vetme (crisp) të quajtur “intensiteti i vizatimit”.
+- Këtë intensitet e përdorim për të vendosur trashësinë e vijës kur vizatojmë me dorë.
+
+Si mund ta them:
+"Pozicioni vertikal i dorës futet në një sistem fuzzy, ku përkthehet në terma I_Ulet, Mesatar dhe I_Larte. Pastaj, me metodën Centroid bëjmë defuzzification dhe marrim një numër të vetëm, i cili përfaqëson intensitetin e vizatimit. Këtë numër e përdorim në kod për të ndryshuar trashësinë e vijës në cv2.line, ndaj sa më lart e mbaj dorën, aq më i trashë dhe më i fortë bëhet vizatimi."
+
+
+

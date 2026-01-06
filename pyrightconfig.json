@@ -1,0 +1,8 @@
+{
+  // Konfigurim për basedpyright/pyright në këtë projekt
+  // Këtu i fikim paralajmërimet "Import could not be resolved"
+  // për bibliotekat e instaluara jashtë environment-it të Cursor-it.
+  "reportMissingImports": "none"
+}
+
+

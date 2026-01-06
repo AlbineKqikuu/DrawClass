@@ -1,0 +1,6 @@
+{
+  // Detyrojmë Cursor/VS Code të përdorë Python 3.10, ku kemi instaluar cv2 dhe mediapipe
+  "python.defaultInterpreterPath": "C:/Users/albin/AppData/Local/Programs/Python/Python310/python.exe"
+}
+
+
